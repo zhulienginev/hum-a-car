@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hum a Car</title>
+<meta name="description" content="Hum a tune, get a car. Photograph a car, get a tune. A serious product with no issues.">
+<meta property="og:title" content="Hum a Car">
+<meta property="og:description" content="Hum a tune, get a car. A serious product with no issues.">
+<meta name="theme-color" content="#00593b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300593b'/%3E%3Cpath d='M4 21v-4l5-2 4-6h8l3 6 4 2v4z' fill='%23ffc800'/%3E%3Ccircle cx='10' cy='22' r='3' fill='%23fff'/%3E%3Ccircle cx='22' cy='22' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/overpass-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="tune">
+<main>
+<section class="stage" aria-label="Hum a Car">
+  <div class="roadbox"><canvas id="road" aria-hidden="true"></canvas></div>
+  <div class="fuel" id="fuel" role="img" aria-label="Claude usage remaining">
+    <svg viewBox="0 0 120 66" aria-hidden="true"><path d="M14 58A46 46 0 0 1 106 58" class="arc"/><path d="M14 58A46 46 0 0 1 24 30" class="arc low"/><g id="needle"><path d="M60 58V20"/></g><circle cx="60" cy="58" r="5"/><text x="24" y="59">E</text><text x="88" y="59">F</text></svg>
+    <span id="fuelText">Claude usage</span>
+  </div>
+  <div class="panel">
+    <header class="sign">
+      <h1><span data-for="tune">Hum a tune.<br>Get a car.</span><span data-for="auto">Photograph a car.<br>Get a tune.</span></h1>
+      <p>Two ideas nobody needed, finally in one place.</p>
+    </header>
+    <div class="exits" role="tablist" aria-label="Direction">
+      <button role="tab" id="tabTune" aria-controls="paneTune" aria-selected="true">Tune <i class="arr" aria-hidden="true"></i><span class="vh">to</span> Auto</button>
+      <button role="tab" id="tabAuto" aria-controls="paneAuto" aria-selected="false">Auto <i class="arr" aria-hidden="true"></i><span class="vh">to</span> Tune</button>
+    </div>
+    <div class="console">
+      <div id="paneTune" role="tabpanel" aria-labelledby="tabTune">
+        <button class="go" id="rec"><b id="recLabel">Start humming</b><i id="recBar"></i></button>
+        <p class="live" id="live" aria-live="off">Six seconds. Any tune. Your dignity was not going anywhere anyway.</p>
+        <h2 class="mini">Too much self-respect? Borrow a hum</h2>
+        <div class="chips" id="hums"></div>
+      </div>
+      <div id="paneAuto" role="tabpanel" aria-labelledby="tabAuto" hidden>
+        <label class="go" for="file"><b>Take or choose a photo</b></label>
+        <input type="file" id="file" accept="image/*" class="vh">
+        <p class="live" id="liveAuto" aria-live="polite">Side view works best. It does not have to be a car. Nothing here has to be anything.</p>
+        <h2 class="mini">Cannot be bothered to stand up? Use ours</h2>
+        <div class="chips" id="autos"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="result" id="result" hidden tabindex="-1" aria-live="polite"></section>
+
+<section class="why">
+  <div class="big-sign" role="img" aria-label="Road sign. Song recognizer: boring, exists. Car recognizer: also exists. Both, wired backwards: you are here.">
+    <div><span>Song recognizer</span><em>exists</em></div>
+    <div><span>Car recognizer</span><em>also exists</em></div>
+    <div class="here"><span>Both, wired backwards</span><em>0 km</em></div>
+  </div>
+  <div class="prose">
+    <h2>How we got here</h2>
+    <p>A colleague suggested an app that recognizes songs. It was rejected in under two minutes for being boring and for existing. The follow-up was the same app, but for cars. Nobody learned anything.</p>
+    <p>So a very expensive AI was asked to fix it. It plugged both ideas into each other’s sockets, and now there is a grandpa.</p>
+  </div>
+</section>
+
+<section class="inspect">
+  <div class="prose">
+    <h2>Idea inspection station</h2>
+    <p>Got a third idea? Of course you do. It gets the same patience and open mind as the first two.</p>
+    <form id="ideaForm"><label for="idea" class="vh">Your idea</label><input id="idea" maxlength="90" autocomplete="off" placeholder="An app that recognizes…"><button>Inspect</button></form>
+  </div>
+  <div class="form-paper" id="paper" aria-live="polite"><small>Proposal</small><p id="ideaEcho">Nothing submitted yet. Technically the most original entry so far.</p><small>Findings</small><p id="ideaWhy">Pending.</p><div class="stamps" id="stamps"></div></div>
+</section>
+
+<section class="how">
+  <h2>The sad part is that it works</h2>
+  <ol>
+    <li><h3>Your hum becomes a frequency</h3><p>A YIN pitch tracker measures it every 16 milliseconds and throws out the coughs. People have doctorates in this. They would like you to stop.</p></li>
+    <li><h3>The frequency becomes an engine</h3><p class="formula">Hz = rpm / 60 × power strokes per revolution</p><p>A 110 Hz hum is an inline-4 at 3,300 rpm, a V8 at 1,650 or a V12 at 1,100. So the higher you hum, the more expensive the car. This is the only career advice on the site.</p></li>
+    <li><h3>The melody becomes the roof</h3><p>Thirty-two notes, thirty-two roof heights. The license plate stores the key. At roughly 100 bits per 1.4-tonne car, it is the least portable audio format ever proposed.</p></li>
+    <li><h3>The roof becomes a song</h3><p>A neural network finds the car, dynamic programming traces the roofline, and that line is the melody. Paint color picks the genre. All of this runs on your phone, which used to have hopes.</p></li>
+  </ol>
+  <p class="privacy">Your humming and your photos stay in this browser. There is no server, because nobody would pay for one.</p>
+</section>
+</main>
+<canvas id="chaos" aria-hidden="true"></canvas>
+<div id="yell" role="status"></div>
+<button id="mute" aria-pressed="false">Mute grandpa</button>
+<dialog id="gate" aria-labelledby="gateT"><h2 id="gateT">We value your privacy</h2><p>Your ideas, less so. This is a serious website with no surprises. For the best serious experience, turn your sound on.</p><div><button class="yes" autofocus>Accept</button><button>Accept bitterly</button></div><small>There are no cookies. We just like watching people accept things.</small></dialog>
+<footer><p>Made to burn the rest of a Claude subscription before it reset. The machine could have worked on medicine that evening.</p><p><a href="https://github.com/zhulienginev/hum-a-car">Source code</a>, for some reason.</p></footer>
+<script type="module" src="assets/main.js"></script>
+</body>
+</html>
